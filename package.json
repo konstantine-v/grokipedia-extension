@@ -8,7 +8,7 @@
     "check": "bun scripts/check.ts && bun test && tsc --noEmit"
   },
   "devDependencies": {
-    "@types/chrome": "^0.3.5",
+    "@types/chrome": "^0.3.6",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   }

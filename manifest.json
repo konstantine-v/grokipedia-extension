@@ -13,6 +13,12 @@
       "js": ["content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["x.js"],
+      "css": ["x.css"],
+      "run_at": "document_idle"
     }
   ],
   "icons": {

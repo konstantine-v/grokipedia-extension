@@ -15,6 +15,8 @@ const args = [
   "src/popup.ts",
   "src/content.ts",
   "src/content.css",
+  "src/x.ts",
+  "src/x.css",
   "--outdir=dist",
   "--bundle",
   "--format=iife",

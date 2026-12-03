@@ -30,6 +30,14 @@ A content script adds a few controls to grokipedia.com:
 - **Read later** (+ button, same row): saves the article to a list in `chrome.storage.local`. Click again to remove.
 - **Read later list** (book icon next to the theme toggle): hover to see recent items, click to open a modal where you can open saved articles on Grokipedia or in Grok, or remove them.
 
+## X additions
+
+On x.com, a post's Grok button opens a menu instead:
+
+- **Send to Grok**: opens X's Grok panel with the post link in the composer, ready for your question.
+- **Is this true?**: X's normal Grok button behavior.
+- **Send to Grok Bot**: opens the Grok Bot app with the post link in the composer. Needs the app installed and a primary Bot.
+
 ## Setup
 
 ```sh
