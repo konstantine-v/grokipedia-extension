@@ -1,6 +1,6 @@
-import { el, textButton } from "../content/dom";
+import { el } from "../content/dom";
 
-export type MenuItem = { label: string; run: () => void };
+export type MenuItem = { label: string; icon: () => SVGSVGElement; run: () => void };
 
 const MENU_GAP_PX = 6;
 
@@ -24,8 +24,10 @@ export function openMenu(anchor: HTMLElement, items: readonly MenuItem[]): void 
   menu.role = "menu";
 
   for (const item of items) {
-    const button = textButton("gpx-x-menu-item", item.label);
+    const button = el("button", "gpx-x-menu-item");
+    button.type = "button";
     button.role = "menuitem";
+    button.append(item.icon(), el("span", "gpx-x-menu-item-label", item.label));
     button.addEventListener("click", (event) => {
       event.stopPropagation();
       closeMenu();

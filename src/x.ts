@@ -1,3 +1,4 @@
+import { grokBotIcon, grokIcon } from "./content/icons";
 import { pointerClick, postUrl, sendToGrok, sendToGrokBot } from "./x/actions";
 import { closeMenu, isMenuOpenFor, openMenu } from "./x/menu";
 
@@ -33,14 +34,16 @@ function toggleMenu(button: HTMLElement, article: HTMLElement): void {
   openMenu(button, [
     {
       label: "Send to Grok",
+      icon: grokIcon,
       run: () => {
         const url = postUrl(article);
         if (url) void sendToGrok(url);
       },
     },
-    { label: "Is this true?", run: () => replayNative(button) },
+    { label: "Is this true?", icon: grokIcon, run: () => replayNative(button) },
     {
       label: "Send to Grok Bot",
+      icon: grokBotIcon,
       run: () => {
         const url = postUrl(article);
         if (url) sendToGrokBot(url);
