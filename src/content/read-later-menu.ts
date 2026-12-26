@@ -168,7 +168,10 @@ export function injectReadLaterMenu(): ItemsRenderer | null {
   let latest: readonly ReadLaterItem[] = [];
   const showDropdown = () => {
     window.clearTimeout(closeTimer);
-    renderDropdown(dropdown, latest, openModal);
+    // Rebuild only when opening. A click focuses the book button, which fires
+    // focusin; replacing the dropdown then would detach the pressed control
+    // before mouseup and swallow the click.
+    if (dropdown.hidden) renderDropdown(dropdown, latest, openModal);
     dropdown.hidden = false;
   };
   const hideDropdown = () => {
