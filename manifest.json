@@ -1,6 +1,6 @@
 {
   "name": "Grokipedia Extension (Unofficial)",
-  "version": "0.1",
+  "version": "0.2",
   "description": "Reroutes requests from Wikipedia over to Grokipedia.",
   "permissions": ["declarativeNetRequest", "storage"],
   "host_permissions": ["https://*.wikipedia.org/*"],

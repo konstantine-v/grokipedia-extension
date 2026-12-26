@@ -28,7 +28,7 @@ function isArticleUrl(value: unknown): value is ArticleUrl {
   if (typeof value !== "string") return false;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
+    return url.protocol === "https:" && url.hostname === "grokipedia.com";
   } catch {
     return false;
   }
@@ -47,6 +47,7 @@ export function articleSlugFromPath(pathname: string): ArticleSlug | null {
   } catch {
     return null;
   }
+  if (slug.endsWith("/")) slug = slug.replace(/\/+$/, "");
   return isArticleSlug(slug) ? slug : null;
 }
 
@@ -66,9 +67,12 @@ function parseReadLaterItem(value: unknown): ReadLaterItem | null {
 export function parseReadLater(value: unknown): ReadLaterItem[] {
   if (!Array.isArray(value)) return [];
   const items: ReadLaterItem[] = [];
+  const seen = new Set<string>();
   for (const entry of value) {
     const item = parseReadLaterItem(entry);
-    if (item) items.push(item);
+    if (!item || seen.has(item.slug)) continue;
+    seen.add(item.slug);
+    items.push(item);
   }
   return items;
 }
