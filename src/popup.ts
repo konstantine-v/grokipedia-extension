@@ -5,11 +5,18 @@ if (!(toggle instanceof HTMLInputElement)) {
   throw new Error("Missing #toggle");
 }
 
-void readEnabled().then((enabled) => {
-  toggle.checked = enabled;
-  toggle.disabled = false;
-});
+void readEnabled()
+  .then((enabled) => {
+    toggle.checked = enabled;
+    toggle.disabled = false;
+  })
+  .catch(() => {
+    toggle.disabled = false;
+  });
 
 toggle.addEventListener("change", () => {
-  void writeEnabled(toggle.checked);
+  const enabled = toggle.checked;
+  void writeEnabled(enabled).catch(() => {
+    toggle.checked = !enabled;
+  });
 });

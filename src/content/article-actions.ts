@@ -23,15 +23,27 @@ export function injectArticleActions(): ItemsRenderer | null {
   const check = checkIcon();
   const saveButton = iconButton({ className: BUTTON_CLASS, label: ADD_LABEL, icon: plus });
   saveButton.ariaPressed = "false";
+  saveButton.disabled = true;
   let saved = false;
+  let busy = false;
 
   const toggleSaved = async (): Promise<void> => {
-    if (saved) {
-      await removeItem(article.slug);
-      showToast("Removed from your reading list");
-    } else {
-      await addItem(article);
-      showToast("Added to your reading list");
+    if (busy || saveButton.disabled) return;
+    busy = true;
+    saveButton.disabled = true;
+    try {
+      if (saved) {
+        await removeItem(article.slug);
+        showToast("Removed from your reading list");
+      } else {
+        await addItem(article);
+        showToast("Added to your reading list");
+      }
+    } catch {
+      showToast("Couldn't update your reading list");
+    } finally {
+      busy = false;
+      saveButton.disabled = false;
     }
   };
   saveButton.addEventListener("click", () => void toggleSaved());
@@ -43,5 +55,6 @@ export function injectArticleActions(): ItemsRenderer | null {
     setLabel(saveButton, saved ? REMOVE_LABEL : ADD_LABEL);
     saveButton.ariaPressed = String(saved);
     saveButton.replaceChildren(saved ? check : plus);
+    if (!busy) saveButton.disabled = false;
   };
 }

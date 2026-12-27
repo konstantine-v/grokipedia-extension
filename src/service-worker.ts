@@ -24,12 +24,20 @@ async function setRedirect(enabled: boolean): Promise<void> {
   });
 }
 
+function syncRedirect(enabled: boolean): void {
+  void setRedirect(enabled).catch((error: unknown) => {
+    console.error("Failed to update the Wikipedia redirect rule", error);
+  });
+}
+
 // Dynamic rules persist across browser restarts, so the rule only needs to be
 // (re)applied on install or update, and whenever the stored toggle changes.
 chrome.runtime.onInstalled.addListener(() => {
-  void readEnabled().then(setRedirect);
+  void readEnabled()
+    .then(syncRedirect)
+    .catch((error: unknown) => {
+      console.error("Failed to read the Wikipedia redirect setting", error);
+    });
 });
 
-onEnabledChanged((enabled) => {
-  void setRedirect(enabled);
-});
+onEnabledChanged(syncRedirect);

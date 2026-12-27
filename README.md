@@ -6,7 +6,7 @@ Built as a small Manifest V3 project. Uses bun for install, build, and typecheck
 
 ## Routes
 
-Only **main-frame** Wikipedia article URLs are rewritten. Assets, XHR, and other resource types are left alone.
+Only **main-frame** Wikipedia article URLs are rewritten. Assets, XHR, and other resource types are left alone. Query strings on article URLs are dropped; the redirect always lands on the Grokipedia article.
 
 | From | To |
 | --- | --- |

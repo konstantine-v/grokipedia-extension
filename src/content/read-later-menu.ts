@@ -115,15 +115,22 @@ function createModal(): Modal {
     if (event.key === "Escape") close();
   };
 
+  let opened = false;
+
   const open = () => {
     confirmingSlug = null;
     render();
-    backdrop.hidden = false;
-    document.addEventListener("keydown", onKeydown);
+    if (!opened) {
+      backdrop.hidden = false;
+      document.addEventListener("keydown", onKeydown);
+      opened = true;
+    }
     closeButton.focus();
   };
 
   const close = () => {
+    if (!opened) return;
+    opened = false;
     backdrop.hidden = true;
     document.removeEventListener("keydown", onKeydown);
   };
@@ -158,8 +165,13 @@ export function injectReadLaterMenu(): ItemsRenderer | null {
   wrapper.append(button, dropdown);
 
   let closeTimer: number | undefined;
+  let latest: readonly ReadLaterItem[] = [];
   const showDropdown = () => {
     window.clearTimeout(closeTimer);
+    // Rebuild only when opening. A click focuses the book button, which fires
+    // focusin; replacing the dropdown then would detach the pressed control
+    // before mouseup and swallow the click.
+    if (dropdown.hidden) renderDropdown(dropdown, latest, openModal);
     dropdown.hidden = false;
   };
   const hideDropdown = () => {
@@ -185,7 +197,9 @@ export function injectReadLaterMenu(): ItemsRenderer | null {
   anchor.after(wrapper);
 
   return (items) => {
-    renderDropdown(dropdown, items, openModal);
+    latest = items;
+    // A hidden dropdown is rebuilt by showDropdown(), so skip the work until then.
+    if (!dropdown.hidden) renderDropdown(dropdown, items, openModal);
     modal.update(items);
   };
 }

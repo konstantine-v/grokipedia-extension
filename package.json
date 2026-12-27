@@ -1,6 +1,6 @@
 {
   "private": true,
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "build": "bun scripts/build.ts",
     "dev": "bun scripts/build.ts --watch",
@@ -8,9 +8,9 @@
     "check": "bun scripts/check.ts && bun test && bun run typecheck"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
-    "@types/chrome": "^0.3.7",
+    "@types/bun": "1.4.5",
+    "@types/chrome": "^0.3.10",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }

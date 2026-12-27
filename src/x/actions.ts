@@ -62,7 +62,9 @@ export async function sendToGrok(url: string): Promise<void> {
   }
 
   composer.focus();
-  document.execCommand("insertText", false, `${url} `);
+  if (!document.execCommand("insertText", false, `${url} `)) {
+    await copyFallback(url);
+  }
 }
 
 function isVisible(node: Element): node is HTMLElement {
@@ -105,12 +107,12 @@ function findNewChat(composer: HTMLElement): HTMLElement | null {
 
 async function waitFor<T>(find: () => T | null): Promise<T | null> {
   const deadline = Date.now() + POLL_TIMEOUT_MS;
-  while (Date.now() < deadline) {
-    await new Promise((resolve) => window.setTimeout(resolve, POLL_MS));
+  for (;;) {
     const found = find();
     if (found) return found;
+    if (Date.now() >= deadline) return null;
+    await new Promise((resolve) => window.setTimeout(resolve, POLL_MS));
   }
-  return null;
 }
 
 async function copyFallback(url: string): Promise<void> {

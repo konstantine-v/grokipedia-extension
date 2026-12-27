@@ -17,6 +17,11 @@ test("redirects article pages on language and bare hosts", () => {
   expect(redirect("https://EN.Wikipedia.org/wiki/Earth")).toBe("https://grokipedia.com/page/Earth");
 });
 
+test("redirects article pages that include a query string", () => {
+  expect(redirect("https://en.wikipedia.org/wiki/Earth?wprov=sfla1")).toBe("https://grokipedia.com/page/Earth");
+  expect(redirect("https://en.wikipedia.org/wiki/Earth?")).toBe("https://grokipedia.com/page/Earth");
+});
+
 test("leaves non-article and nested hosts alone", () => {
   expect(redirect("https://en.m.wikipedia.org/wiki/Earth")).toBeNull();
   expect(redirect("https://en.wikipedia.org/w/index.php?title=Earth")).toBeNull();
